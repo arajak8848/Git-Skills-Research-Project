@@ -1,0 +1,96 @@
+{
+  "snapshot_date": "2026-07-31",
+  "interpretation": "Dated, documented indicators only. Detection is NOT evidence that a skill was run or is malicious. Rule matches require manual contextual validation before being described as obsolete instructions. Node.js EOL dates sourced from nodejs/Release support schedule; official release overview last-updated timestamps are not EOL dates.",
+  "rules": [
+    {
+      "id": "create_react_app",
+      "label": "Create React App command (deprecated for NEW apps)",
+      "category": "deprecated_command",
+      "effective_date": "2025-02-14",
+      "pattern": "\\b(?:npx\\s+(?:--yes\\s+|-y\\s+)?create-react-app|npm\\s+(?:init|create)\\s+react-app|yarn\\s+create\\s+react-app|pnpm\\s+(?:create|dlx)\\s+create-react-app)\\b",
+      "source": "https://react.dev/blog/2025/02/14/sunsetting-create-react-app",
+      "scope": "Only starting NEW React projects; maintaining an existing CRA app is not itself obsolete."
+    },
+    {
+      "id": "legacy_setup_install",
+      "label": "Direct setup.py install invocation (deprecated)",
+      "category": "deprecated_command",
+      "effective_date": "2021-10-22",
+      "pattern": "\\b(?:python(?:3(?:\\.\\d+)?)?|py)\\s+setup\\.py\\s+install\\b",
+      "source": "https://setuptools.pypa.io/en/stable/history.html",
+      "scope": "Only direct invocations; legacy build context may be intentional. Setuptools v58.3.0 deprecated the command."
+    },
+    {
+      "id": "pip_search_pypi",
+      "label": "pip search (PyPI XML-RPC search disabled)",
+      "category": "obsolete_command",
+      "effective_date": "2021-01-01",
+      "pattern": "\\b(?:(?:python(?:3(?:\\.\\d+)?)?|py)\\s+-m\\s+)?pip(?:3)?\\s+search\\s+[A-Za-z0-9_*-]+",
+      "source": "https://pip.pypa.io/en/stable/cli/pip_search/",
+      "scope": "Only when querying default PyPI; alternate XML-RPC indexes may still support this command."
+    },
+    {
+      "id": "aws_cli_v2_ecr_login",
+      "label": "AWS CLI v2 removed ecr get-login (CLI v1 retains it)",
+      "category": "version_conditional_command",
+      "effective_date": "2020-02-10",
+      "pattern": "\\baws\\s+ecr\\s+get-login\\b(?!-password)",
+      "source": "https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html",
+      "scope": "Only obsolete with CLI v2. CLI v1 still supports this for backward compatibility; context MUST be inspected."
+    },
+    {
+      "id": "node_eol_docker",
+      "label": "EOL Node.js major pinned in container image",
+      "category": "eol_version",
+      "effective_date": "2026-04-30",
+      "pattern": "\\b(?:FROM\\s+)?node:(?:12|14|16|18|20)(?:\\.[0-9]+)*(?:-[a-z][\\w.-]*)?\\b",
+      "source": "https://github.com/nodejs/Release",
+      "scope": "Pinned runtime version EOL by July 2026 (including 20). Version EOL is not proof of incompatibility. EOL date 2026-04-30 is the most recent among covered Node major versions; this field is a conservative shared cutoff, not a per-major EOL date."
+    },
+    {
+      "id": "node_eol_nvm",
+      "label": "EOL Node.js major selected by nvm",
+      "category": "eol_version",
+      "effective_date": "2026-04-30",
+      "pattern": "\\bnvm\\s+(?:use|install)\\s+v?(?:12|14|16|18|20)(?:\\.[0-9]+)*\\b",
+      "source": "https://github.com/nodejs/Release",
+      "scope": "Requires manual validation that text instructs use rather than describes migration. EOL date 2026-04-30 is the most recent among covered Node major versions; this field is a conservative shared cutoff, not a per-major EOL date."
+    },
+    {
+      "id": "node_eol_actions",
+      "label": "EOL Node.js major pinned in setup-node",
+      "category": "eol_version",
+      "effective_date": "2026-04-30",
+      "pattern": "\\bnode-version\\s*:\\s*['\\\"]?v?(?:12|14|16|18|20)(?:\\.[0-9]+)*\\b",
+      "source": "https://github.com/nodejs/Release",
+      "scope": "Requires context: examples may be historical, and pins may have compatibility rationale. EOL date 2026-04-30 is the most recent among covered Node major versions; this field is a conservative shared cutoff, not a per-major EOL date."
+    },
+    {
+      "id": "python_eol_docker",
+      "label": "EOL Python version pinned in Docker image",
+      "category": "eol_version",
+      "effective_date": "2025-10-31",
+      "pattern": "\\b(?:FROM\\s+)?python:3\\.(?:7|8|9)(?:\\.[0-9]+)*(?:-[a-z][\\w.-]*)?\\b",
+      "source": "https://devguide.python.org/versions/",
+      "scope": "Python 3.7/3.8/3.9 were EOL by July 2026. Python 3.10 was not yet EOL in July 2026."
+    },
+    {
+      "id": "python_eol_pyenv",
+      "label": "EOL Python version selected with pyenv",
+      "category": "eol_version",
+      "effective_date": "2025-10-31",
+      "pattern": "\\bpyenv\\s+(?:install|local|global|shell)\\s+3\\.(?:7|8|9)(?:\\.[0-9]+)*\\b",
+      "source": "https://devguide.python.org/versions/",
+      "scope": "Pin is EOL, but may be intentionally retained for backwards compatibility."
+    },
+    {
+      "id": "python_eol_actions",
+      "label": "EOL Python version pinned in setup-python",
+      "category": "eol_version",
+      "effective_date": "2025-10-31",
+      "pattern": "\\bpython-version\\s*:\\s*['\\\"]?3\\.(?:7|8|9)(?:\\.[0-9]+)*\\b",
+      "source": "https://devguide.python.org/versions/",
+      "scope": "Only a version-support indicator, not a guaranteed failure."
+    }
+  ]
+}
