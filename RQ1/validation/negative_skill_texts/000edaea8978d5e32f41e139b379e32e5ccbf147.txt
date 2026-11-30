@@ -1,8 +1,0 @@
-Negative sample 3/100
-SHA: 000edaea8978d5e32f41e139b379e32e5ccbf147
-Occurrences: 1
-Repository count: 1
-
-FULL SKILL CONTENT:
-
-/home/aryaniyaps/web-projects/moodle-proctor/.claude/skills/gstack/plan-design-review/SKILL.md
