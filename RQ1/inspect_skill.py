@@ -1,8 +1,3 @@
-"""Read ONE SKILL.md text from the local sample to validate an RQ1 match.
-
-Never executes the text. Treat content as untrusted, and do not publish it
-without respecting the originating repository's license and privacy.
-"""
 import argparse
 import sqlite3
 from pathlib import Path
