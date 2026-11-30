@@ -1,0 +1,17 @@
+Negative sample 37/100
+SHA: 009d1ffbc5d30ed80f3a140afde1f32b69c0625f
+Occurrences: 1
+Repository count: 1
+
+FULL SKILL CONTENT:
+
+---
+name: design/ui-patterns
+description: Reusable UI patterns and interaction rules. Load when designing new UI
+  components or pages.
+---
+
+# UI Patterns
+
+_TODO: fill this in._
+

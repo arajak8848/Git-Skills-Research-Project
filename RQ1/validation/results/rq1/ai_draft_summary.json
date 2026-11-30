@@ -1,0 +1,21 @@
+{
+  "status": "AI-assisted draft, not human-validated findings",
+  "review_rows": 78,
+  "verdicts": {
+    "confirmed_recommended": 72,
+    "context_only": 2,
+    "uncertain": 4
+  },
+  "unique_candidate_skills": 37,
+  "unique_provisionally_confirmed_skills": 34,
+  "provisional_unique_skill_fraction": 0.0026153846153846153,
+  "provisional_unique_skill_percent": 0.26153846153846155,
+  "occurrences_of_provisionally_confirmed_skills": 112,
+  "provisional_occurrence_fraction": 0.0037601557778822263,
+  "provisional_occurrence_percent": 0.37601557778822264,
+  "warnings": [
+    "These figures require human sign-off and are restricted to the rule set.",
+    "Do not infer sensitivity from reviewed positives without inspecting negative sample.",
+    "An occurrence reflects a dataset copy, not observed execution or ongoing use."
+  ]
+}

@@ -1,0 +1,200 @@
+Negative sample 100/100
+SHA: 01b386c9ccd2d85e3b8329239665a15da9317151
+Occurrences: 1
+Repository count: 1
+
+FULL SKILL CONTENT:
+
+# SKILL: Zona de Guerra — Mod Integration Guide
+> Skill para el asistente de @SoyChuca (SoyChuca) — TikTok Live Minecraft
+> Stack: Fabric 1.21.1 | JEG New | Mutant Monsters | Node.js + C# + SignalR + RCON
+
+---
+
+## 1. MODS Y DEPENDENCIAS
+
+| Mod | Versión | Rol | Fuente |
+|-----|---------|-----|--------|
+| Just Enough Guns New | 1.2.2+fabric.1.21.1 | Armas del jugador + mobs | [Modrinth](https://modrinth.com/mod/just-enough-guns-neoforge) |
+| Mutant Monsters | v21.1.0-1.21.1-Fabric | Jefes mutantes | [Modrinth](https://modrinth.com/mod/mutant-monsters) |
+| Puzzles Lib | v21.x-1.21.1-Fabric | Dependencia de Mutant Monsters | [Modrinth](https://modrinth.com/mod/puzzles-lib) |
+
+---
+
+## 2. ITEM IDs de JEG (para comandos RCON /summon)
+
+### Pistols / Corto alcance
+```
+jeg:combat_pistol        → Combat Pistol (arma inicial del jugador)
+jeg:revolver             → Revolver
+jeg:semi_auto_pistol     → Semi-Auto Pistol
+jeg:finger_gun           → Finger Gun (meme)
+```
+
+### SMGs
+```
+jeg:custom_smg           → Custom SMG (automática, mid tier)
+jeg:vindicator_smg       → Vindicator SMG
+```
+
+### Rifles
+```
+jeg:combat_rifle         → Combat Rifle (versátil, high tier)
+jeg:assault_rifle        → Assault Rifle (automático, high tier)
+jeg:bolt_action_rifle    → Bolt-Action Rifle (sniper, high tier)
+jeg:semi_auto_rifle      → Semi-Auto Rifle
+jeg:infantry_rifle       → Infantry Rifle
+jeg:service_rifle        → Service Rifle
+jeg:burst_rifle          → Burst Rifle (3-round burst)
+jeg:light_machine_gun    → Light Machine Gun (ultra tier)
+```
+
+### Shotguns
+```
+jeg:waterpipe_shotgun    → Waterpipe Shotgun (corto, daño alto, mid tier)
+jeg:double_barrel_shotgun → Double Barrel Shotgun
+jeg:pump_shotgun         → Pump Shotgun
+jeg:repeating_shotgun    → Repeating Shotgun
+```
+
+### Heavy / Ultra tier
+```
+jeg:rocket_launcher      → Rocket Launcher (AoE brutal)
+jeg:grenade_launcher     → Grenade Launcher
+jeg:flamethrower         → Flamethrower
+```
+
+### Munición
+```
+jeg:pistol_ammo          → Para pistolas y revólveres
+jeg:rifle_ammo           → Para rifles y SMGs
+jeg:shotgun_shell        → Para escopetas
+jeg:rocket               → Para rocket launcher
+```
+
+---
+
+## 3. ENTITY IDs de MUTANT MONSTERS
+
+```
+mutantmonsters:mutant_zombie      → Jefe Tier 1 (gift 50+ monedas)
+mutantmonsters:mutant_skeleton    → Jefe Tier 2 (gift 100 monedas)
+mutantmonsters:mutant_creeper     → Jefe especial (Super GG 100 coins)
+mutantmonsters:mutant_enderman    → Jefe especial (Super GG especial)
+```
+
+⚠️ **LIMITACIÓN CRÍTICA**: Solo 1 Mutant activo a la vez. 
+El backend C# debe rastrear estado antes de cada spawn de jefe.
+
+---
+
+## 4. COMANDOS RCON COMPLETOS
+
+### Soldado Básico Tier 1
+```bash
+# Zombie con pistola (follow/gift 1 moneda)
+/summon zombie ~3 ~0 ~3 {HandItems:[{id:"jeg:combat_pistol",Count:1}],CustomName:'{"text":"[USERNAME]","color":"yellow","bold":true}',CustomNameVisible:1}
+
+# Skeleton con revólver
+/summon skeleton ~3 ~0 ~3 {HandItems:[{id:"jeg:revolver",Count:1}],CustomName:'{"text":"[USERNAME]","color":"yellow","bold":true}',CustomNameVisible:1}
+```
+
+### Soldado Élite Tier 2
+```bash
+# Husk tanque con escopeta (gift 10-30)
+/summon husk ~3 ~0 ~3 {HandItems:[{id:"jeg:pump_shotgun",Count:1}],Attributes:[{Name:"generic.max_health",Base:40},{Name:"generic.movement_speed",Base:0.28}],CustomName:'{"text":"[USERNAME]","color":"red","bold":true}',CustomNameVisible:1}
+
+# Stray veloz con assault rifle
+/summon stray ~3 ~0 ~3 {HandItems:[{id:"jeg:assault_rifle",Count:1}],Attributes:[{Name:"generic.max_health",Base:30},{Name:"generic.movement_speed",Base:0.35}],CustomName:'{"text":"[USERNAME]","color":"red","bold":true}',CustomNameVisible:1}
+
+# Drowned francotirador
+/summon drowned ~3 ~0 ~3 {HandItems:[{id:"jeg:bolt_action_rifle",Count:1}],Attributes:[{Name:"generic.max_health",Base:35}],CustomName:'{"text":"[USERNAME]","color":"red","bold":true}',CustomNameVisible:1}
+```
+
+### Soldado Legendario Tier 3 (ruleta de rareza)
+```bash
+# Husk legendario con LMG + enchantments
+/summon husk ~3 ~0 ~3 {HandItems:[{id:"jeg:light_machine_gun",Count:1,components:{"minecraft:enchantments":{levels:{"jeg:trigger_finger":3}}}}],Attributes:[{Name:"generic.max_health",Base:80},{Name:"generic.movement_speed",Base:0.32},{Name:"generic.armor",Base:10}],CustomName:'{"text":"★ [USERNAME] ★","color":"gold","bold":true}',CustomNameVisible:1,Glowing:1}
+```
+
+### Jefes Mutantes
+```bash
+# General del Caos (Mutant Zombie)
+/summon mutantmonsters:mutant_zombie ~5 ~0 ~5 {CustomName:'{"text":"⚔ GENERAL DEL CAOS","color":"red","bold":true}',CustomNameVisible:1}
+
+# Francotirador Mutante (Mutant Skeleton)
+/summon mutantmonsters:mutant_skeleton ~5 ~0 ~5 {CustomName:'{"text":"☠ FRANCOTIRADOR MUTANTE","color":"dark_red","bold":true}',CustomNameVisible:1}
+
+# Bomba Viviente (Mutant Creeper)
+/summon mutantmonsters:mutant_creeper ~5 ~0 ~5 {CustomName:'{"text":"💥 BOMBA VIVIENTE","color":"green","bold":true}',CustomNameVisible:1}
+```
+
+---
+
+## 5. SISTEMA DE TIERS Y RAREZA (C# Backend Logic)
+
+```csharp
+// Lógica de rareza para Tier 3 (Soldado Legendario)
+public enum SoldierRarity { Normal, Enchanted, Legendary }
+
+public SoldierRarity RollRarity() {
+    int roll = Random.Shared.Next(100);
+    if (roll < 70) return SoldierRarity.Normal;      // 70%
+    if (roll < 90) return SoldierRarity.Enchanted;   // 20%
+    return SoldierRarity.Legendary;                   // 10%
+}
+
+// Verificar si hay Mutant activo antes de spawnear jefe
+public async Task<bool> IsMutantActive(RconClient rcon) {
+    // Este approach requiere usar /execute store result
+    var result = await rcon.SendCommand(
+        "execute store result score #mutant_count temp " +
+        "if entity @e[type=mutantmonsters:mutant_zombie,distance=..300]"
+    );
+    return result.Contains("1");
+}
+```
+
+---
+
+## 6. ACTIVACIONES POR SEÑAL TIKTOK
+
+| Señal | Acción | Tier |
+|-------|--------|------|
+| Follow | Spawn Zombie T1 + ceguera 3s | Básico |
+| Gift 1 moneda | Spawn Zombie/Skeleton T1 | Básico |
+| Gift 5 monedas | Spawn T1 con revólver | Básico |
+| Gift 10 monedas | Spawn Husk T2 con escopeta | Élite |
+| Gift 10 monedas (Capibara) | Quita arma al jugador 15s | Perjudica |
+| Gift 10 monedas (Globos) | Upgrade arma jugador | Ayuda |
+| Gift 30 monedas | Spawn Élite + ruleta rareza | Élite+ |
+| Gift 50+ monedas | Spawn Mutant Zombie | JEFE |
+| Gift 100 monedas (Super GG) | Spawn Mutant Skeleton | JEFE |
+| Cada 50 likes | Sube Nivel Armamento Global (1-5) | Global |
+| Cada 100 likes | Airdrop munición jugador | Ayuda |
+| Cada 200 likes | Magneto — atrae mobs radio 20 | Caos |
+| Cada 10 shares | Oleada 5 soldados | Masivo |
+| Cada 25 shares | Wither automático | Ultra |
+| 90s sin interacción | 2 soldados automáticos | Anti-silencio |
+| 180s sin interacción | Ruleta del Sufrimiento | Castigo |
+
+---
+
+## 7. DATOS DE ARCHIVOS LOCALES
+
+Los archivos de documentación completos están en:
+- `./docs/jeg/`        → 154+ páginas de la wiki oficial de JEG
+- `./docs/mutant/`     → Info de Mutant Monsters (Modrinth API + entity IDs)
+- `./docs/puzzleslib/` → Info de Puzzles Lib (dependencia)
+
+---
+
+## 8. FUENTES OFICIALES
+
+- JEG Wiki: https://github.com/MigaMiDev/Just-Enough-Guns/wiki
+- JEG New (fork Fabric): https://modrinth.com/mod/just-enough-guns-neoforge
+- Mutant Monsters: https://modrinth.com/mod/mutant-monsters
+- Puzzles Lib: https://modrinth.com/mod/puzzles-lib
+- Fabric API: https://docs.fabricmc.net
+- Yarn Mappings: https://maven.fabricmc.net/docs/yarn-1.21+build.2
+
