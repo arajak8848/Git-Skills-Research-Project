@@ -44,9 +44,7 @@ python validation/merge_negative_review.py --original results/rq1/negative_revie
 | `data/` | Downloaded SQLite database; ignored by Git |
 | `results/rq1/` | Regenerated output CSVs and summaries; ignored by Git |
 
-### Provenance: prior actual run
-
-The following counts came from **the researcher's terminal output**, not an independent execution here:
+### Prior actual run
 
 | Measurement | Original run |
 |---|---:|
@@ -65,19 +63,3 @@ Database SHA-256 recorded in that run:
 `683888c923a51952fb66f83f21351ed5bf1127ddddf380e517592ae27c367658`
 
 The additional AI-assisted check of 100 sampled rule-nonmatching skills found 98 with no clear missed obsolete reference, 1 **possible** Redis `SETEX` missed reference (library method requires contextual verification), and 1 uncertain `Node 16+` compatibility reference. These are **draft screening judgments, not human-confirmed results**. The sample does not establish a precise global detector recall rate.
-
-### Important methodology limits
-
-- The unit of distinct text is `file_sha`; identical repository copies are counted separately as occurrences, not executions.
-- Rule patterns cover a **small targeted set** of commands and runtime pins, not every API or tool. Do **not** interpret 0.262% as ecosystem-wide obsolescence prevalence.
-- A match is only a *candidate*. Use manual context/source checks before claiming an obsolete recommendation.
-- End-of-life software does not necessarily imply incompatibility, vulnerability, malicious intent, or ongoing use.
-- Exact-version pins differ from minimum-version compatibility ranges; avoid conflating them.
-- Repository history metadata are incomplete and not direct evidence of obsolescence.
-- Preserve the old `rules.json` to reproduce the original run. `validation/ai_drafts/rules_corrected_dates.json` documents a proposed correction: the official Node 20 EOL date is **April 30, 2026**, not March 24. Apply this and any new Redis rule only after explicit review; then rerun the whole dataset.
-- `run_pipeline.py` writes new generated files under `results/`; if you've made human annotations in generated CSVs, back them up first. AI merge output is a draft, not a human-verified artifact.
-- Data and raw skill texts should remain local unless downstream distribution rights are confirmed. No code within skill texts is executed by the study.
-
-### Next research step
-
-Review and sign off the verdicts (especially uncertain cases), verify source history by the July cutoff, decide whether a Redis rule should be added, rerun if changing rules, and then compute deduplicated **human-confirmed** prevalence for the paper. See [validation/README.md](validation/README.md).
