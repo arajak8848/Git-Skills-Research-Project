@@ -1,5 +1,4 @@
-"""RQ1: dated, documented obsolescence indicators in the GitSkills SQLite sample.
-
+"""
 Read-only; never executes SKILL.md commands or accesses repositories by URL.
 Works with Python 3.9+ standard library. Intended snapshot: 2026-07-31.
 """
