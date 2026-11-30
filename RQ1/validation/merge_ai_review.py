@@ -1,8 +1,3 @@
-"""Merge AI-assisted decisions into user's original GitSkills review_all.csv.
-
-Does not overwrite the original. Human validation is still required.
-Run from the RQ1 repository directory after copying the draft CSV locally.
-"""
 from __future__ import annotations
 import argparse
 import csv
