@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""Non-destructively merge an AI-assisted negative-review draft into the
-original RQ1 negative_review_sample.csv, keyed by file_sha.
-
-This script never edits the input CSVs and does not convert an AI draft into a
-human-verified label. If an original row already contains human annotations,
-those are preserved. Python 3 standard library only.
-"""
 import argparse
 import csv
 import json
