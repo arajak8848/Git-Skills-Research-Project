@@ -1,4 +1,3 @@
-"""Summarize human review of RQ1 rule matches (not an obsolescence classifier)."""
 from __future__ import annotations
 import argparse
 import csv
