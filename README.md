@@ -1,4 +1,4 @@
-# GitSkills Research Project — RQ1 restoration
+# GitSkills Research Project
 
 This checkout contains the **RQ1 analysis** for the CS399 / MSR 2027 study:
 
@@ -14,8 +14,6 @@ From the repository root:
 cd RQ1
 python run_pipeline.py
 ```
-
-The workflow regenerates original screening CSVs and merged AI-review drafts. AI review decisions are **not** human verification and should not be reported as final results.
 
 - Source dataset: https://github.com/giuseppedestefanis/gitskills-sample
 - Research repository: https://github.com/arajak8848/Git-Skills-Research-Project
