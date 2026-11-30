@@ -9,8 +9,6 @@ The two CSV files under `ai_drafts/` contain **AI-assisted preliminary review pr
 5. Record the real human reviewer and the evidence in new files that you preserve separately (do not label any AI-only row as human-confirmed).
 6. Only after sign-off should you calculate and report confirmed prevalence at unique-`file_sha` and occurrence levels. Avoid averaging line-level matches as if they were skills.
 
-**Unresolved issues:** The original detector uses the Node 20 EOL last-update date 2026-03-24 rather than the schedule EOL 2026-04-30. The proposed correction is retained in `ai_drafts/rules_corrected_dates.json` without changing `rules.json`. The potential Redis `setex` missed rule should first be historically verified for the library method, then screened across all 13,000 skills before revising the prevalence numerator.
-
 `positive_per_skill_summary.csv` and the negative screening inventory are under `validation/evidence/` and ignored by Git. The actual 83 MiB dataset archive and extracted source texts are not bundled.
 
 ## Output files
