@@ -12,5 +12,4 @@ python run_pipeline.py
 ```
 
 - Source dataset: https://github.com/giuseppedestefanis/gitskills-sample
-- Research repository: https://github.com/arajak8848/Git-Skills-Research-Project
 - Challenge: https://2027.msrconf.org/track/msr-2027-mining-challenge
