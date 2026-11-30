@@ -1,12 +1,8 @@
 # GitSkills Research Project
 
-This checkout contains the **RQ1 analysis** for the CS399 / MSR 2027 study:
-
 **RQ1:** How prevalent are skill instructions that reference tool versions or commands documented as obsolete at the July 2026 GitSkills snapshot?
 
 **Start here:** [RQ1/README.md](RQ1/README.md).
-
-The analysis code, tests, dated detection rules, AI-assisted review drafts, and merge utilities are included. The GitSkills source database is downloaded on first run and is not distributed or tracked by Git. **No teammate RQ2/RQ3 code is reconstructed in this archive.**
 
 From the repository root:
 
