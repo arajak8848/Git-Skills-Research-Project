@@ -1,0 +1,132 @@
+# CS399 / MSR 2027 — RQ1 GitSkills study
+
+**RQ1:** How prevalent are skill instructions that reference tool versions or commands documented as obsolete at the July 2026 snapshot?
+
+**Research status:** The code is implemented and tested on a fully synthetic SQLite fixture. No official GitSkills sample results are packaged here. Run it locally against `agent_skills_sample.db` to obtain actual prevalence candidates. **Do not report regex matches as confirmed obsolete instructions.**
+
+Source dataset: https://github.com/giuseppedestefanis/gitskills-sample  
+Our study: https://github.com/arajak8848/Git-Skills-Research-Project  
+MSR 2027: https://2027.msrconf.org/track/msr-2027-mining-challenge
+
+## Folder placement within the team GitHub repository
+
+Copy the contents of this folder to `rq1/` in `Git-Skills-Research-Project`:
+
+```text
+Git-Skills-Research-Project/
+  rq1/
+    README.md
+    rq1.py
+    review.py
+    inspect_skill.py
+    download_sample.py
+    rules.json
+    tests/test_rq1.py
+    data/                   # ignored; never commit dataset
+    results/                # ignored; contains evidence snippets
+```
+
+Create `rq1/.gitignore` with `data/*`, `results/*`, `__pycache__/`, and `*.pyc`. Commit only the scripts, tests, rules, and documentation. The upstream GitSkills content may have distinct original licenses; avoid publishing raw snippets or repository identifying details with the study unless permitted and ethically justified.
+
+## Requirements
+
+- Python 3.9 or newer
+- No third-party packages; SQLite included with Python
+- Disk space: about 90 MB for downloaded ZIP, 277 MB extracted, plus output files
+- Network connection for the one-time database download
+
+## Step 1. Obtain the official sample
+
+Run in VS Code terminal, from inside `rq1/`:
+
+```sh
+python download_sample.py
+```
+
+Or download `agent_skills_sample.zip` using the GitHub repository's **View raw** button, extract it, and place `agent_skills_sample.db` inside `rq1/data/`.
+
+The downloader reads only the official public archive, verifies ZIP/SQLite file structure and reports dataset counts. If you already downloaded it manually, no internet access is required to analyze it.
+
+Expected (not measured by this package): 29,786 occurrences and 13,000 distinct content hashes.
+
+## Step 2. Test BEFORE running on the real sample
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+Tests create their own tiny fake SQLite database, covering detector behavior, negative-context warnings, EOL cutoff, false positives, content-hash reuse counts, and review calculations. Tests contain synthetic text only and do **not** measure GitSkills.
+
+## Step 3. Run RQ1 against the actual sample
+
+```sh
+python rq1.py --db data/agent_skills_sample.db --out results/rq1 --review-n 150
+```
+
+Sensitivity analyses for the population definition:
+
+```sh
+python rq1.py --db data/agent_skills_sample.db --out results/rq1_valid --population valid
+python rq1.py --db data/agent_skills_sample.db --out results/rq1_canonical --population canonical
+```
+
+`all` includes the 13,000 unique contents with available text. `valid` restricts to valid YAML front matter in the representative; `canonical` requires the representative to be at `.claude/skills/...`. The data collection includes historically older unrelated SKILL.md names, so **report the chosen population and robustness checks**.
+
+The analysis never executes instructions, bundled files, or network operations. All dates are compared with `2026-07-31` and rules are accompanied by official sources.
+
+### Output files
+
+- `summary.md` — descriptive **unvalidated candidate** summary.
+- `metrics.json` — machine-readable counts, denominators, per-rule and per-category summaries, descriptive reuse/commit-history statistics, sample SHA-256, limitations.
+- `all_hits.csv` — every pattern match, short snippet, official documentation URL, source date.
+- `skill_overview.csv` — one row per distinct content; occurrence/repository counts, potential flags, sampled commit-age metadata.
+- `version_mentions_for_triage.csv` — generic Python / Node version mentions, **not** evidence of obsolescence.
+- `review_sample.csv` — a reproducible (seed 399) sample of up to 150 *pattern hits* for manual checking.
+- `review_all.csv` — complete review template if the team wants exhaustive classification of every candidate.
+- `negative_review_sample.csv` — reproducible random sample of up to 100 unflagged unique skill contents for missed-pattern spot checks (not a recall estimate without structured annotation).
+
+Only confirmed cases should be called *documented obsolete instructions* in the paper. Separately report deprecated command usage, unsupported default PyPI searches, AWS CLI-v2-only breakage, and EOL version pins. The categories are not interchangeable.
+
+## Step 4. Validate examples with primary-source documentation
+
+Open `results/rq1/review_sample.csv` in Excel, VS Code, or Google Sheets. For each row:
+
+1. Read the complete skill text from the sample SQLite, not just the excerpt, when context is ambiguous (e.g. the skill says *avoid*, demonstrates a legacy migration, or quotes a command without recommending it).
+2. For fuller context, run `python inspect_skill.py --db data/agent_skills_sample.db --sha YOUR_SHA` to display just that representative's text locally.
+3. Follow the rule's **official documentation**; verify its exact applicability by **July 31, 2026**.
+4. Mark `review_verdict` as one of:
+   - `confirmed_recommended`: actual recommendation to use feature, and deprecation/EOL status applies in the stated context.
+   - `context_only`: historical illustration, warning, explicit avoidance, or quotation.
+   - `not_obsolete`: documented rule does not apply (e.g. AWS CLI v1 or non-PyPI index).
+   - `uncertain`: insufficient information to decide.
+5. Record `reviewer` and `verification_notes`. For important or ambiguous cases, independently double-code and adjudicate disagreements.
+6. Avoid publishing confidential/private data or naming specific repository maintainers.
+
+After annotating, run:
+
+```sh
+python review.py --reviews results/rq1/review_sample.csv
+```
+
+It writes review counts and Wilson 95% confidence intervals for **match-level precision**. Because sampling is at the hit level, this is NOT automatically an estimate of prevalence of genuinely obsolete **skill contents**. For defensible exact content prevalence within the defined rules, classify every flagged content (e.g. complete `review_all.csv`) and calculate unique confirmed content hashes; consider multiple rule hits per skill.
+
+## Methodological choices & limitations
+
+- **Unit of analysis:** A distinct `file_sha` (one SKILL.md text). Copies are reported separately with `COUNT(*)` and `COUNT(DISTINCT repo_full_name)` from all occurrences.
+- **Time:** July 2026 snapshot; source-specific documented deprecation/EOL dates must precede it. Present-day documentation may have newer changes; check dates.
+- **Detection:** Conservative high-precision regex patterns for a **small, explicitly enumerated group of tools**. No arbitrary LLM-based verdicts. Other tool/version references are not screened exhaustively. No estimate of ecosystem-wide absolute staleness can be claimed from these rules.
+- **Conservative claims:** A skill containing a pinned EOL Node or Python runtime may still work. A deprecated but supported command may still work. A mention of a deprecated tool could be an instruction not to use it.
+- **Validity:** Manual validation is essential; report false positives and uncertainty. Validate negatives with randomly sampled nonmatches if you want to estimate *recall* for the studied rules.
+- **History:** `first_commit_at`, `last_commit_at`, `commit_count` exist only for sampled locations and only current file paths; a renamed file breaks chronological continuity. Do not interpret missing dates as zero age or conclude that an old skill is obsolete.
+- **Representativeness:** This hash-sampled dataset is a sample of *content groups* and includes all copies of sampled contents. Do not confuse sample estimates with full-corpus counts.
+- **Data ethics:** No downloaded skill code is executed. Keep the local source content private unless the originating license and intended release permit redistributing it.
+
+## Official source register
+
+See `rules.json`. Primary documentation includes React's February 2025 Create React App deprecation, Setuptools' October 2021 `setup.py install` deprecation, pip's disabled PyPI search, the AWS CLI v2 ECR command migration, Node.js release EOL dates, and Python's supported-version schedule.
+
+## Paper-ready output checklist
+
+Before claiming an RQ1 result, report: population definition, unique SKILL.md denominator, copy denominator, rule categories and historical evidence, unvalidated candidate counts, validated counts with uncertainty, manual audit protocol, sensitivity analyses, and threats to validity.
+
+Use `PAPER_INSERT_TEMPLATE.md` for language with clearly labeled placeholders. **Do not replace a placeholder with the synthetic fixture test output.**
